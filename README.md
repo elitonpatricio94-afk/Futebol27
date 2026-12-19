@@ -1,2 +1,2 @@
-# Futebol27
-Jogos em tempo real para você assistir 
+npm install
+npm run dev
