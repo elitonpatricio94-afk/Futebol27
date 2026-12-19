@@ -1,2 +1,474 @@
-npm install
-npm run dev
+PROMPT MESTRE — FUTEBOL 2027
+
+Atue como um Desenvolvedor Full Stack Sênior, Arquiteto de Software e Especialista em Segurança de Aplicações.
+
+Crie um projeto completo, profissional e funcional chamado FUTEBOL 2027, utilizando Next.js com App Router, TypeScript, Tailwind CSS e Supabase.
+
+O sistema deverá ser uma plataforma esportiva com acesso gratuito limitado e acesso Premium mediante pagamento único de R$ 1,00.
+
+1. IDENTIDADE VISUAL
+
+Crie uma identidade visual moderna, inspirada nas cores tradicionais do Flamengo, sem utilizar escudo ou elementos oficiais sem autorização.
+
+Cores:
+
+- Vermelho principal: #D50000.
+- Preto: #080808.
+- Cinza escuro: #171717.
+- Branco: #FFFFFF.
+
+Características:
+
+- Interface profissional e moderna.
+- Design responsivo para celulares e computadores.
+- Menu lateral no desktop.
+- Navegação inferior no celular.
+- Animações suaves.
+- Cards esportivos modernos.
+- Tipografia legível.
+- Aparência de plataforma esportiva premium.
+
+Nome da plataforma: FUTEBOL 2027.
+
+2. TECNOLOGIAS
+
+Frontend:
+
+- Next.js com App Router.
+- TypeScript.
+- Tailwind CSS.
+- Lucide React.
+
+Backend:
+
+- Next.js Route Handlers.
+- Supabase.
+- PostgreSQL.
+- Supabase Auth.
+- Supabase Row Level Security (RLS).
+
+Pagamentos:
+
+- Mercado Pago API.
+- Pix dinâmico.
+- Webhooks.
+- Validação de pagamentos no servidor.
+
+3. AUTENTICAÇÃO COMPLETA
+
+Criar telas de:
+
+- Cadastro.
+- Login.
+- Recuperação de senha.
+- Verificação OTP.
+- Logout.
+
+Permitir cadastro e autenticação por:
+
+- E-mail e senha.
+- Número de telefone com DDI e DDD.
+- Código OTP enviado ao telefone.
+
+Implementar máscaras e validações de telefone brasileiro.
+
+Criar perfil individual contendo:
+
+- Nome.
+- E-mail.
+- Telefone.
+- Data de cadastro.
+- Status da conta.
+- Status Premium.
+- Código de indicação.
+
+Nunca armazenar senhas em texto puro.
+
+4. PAGAMENTO AUTOMÁTICO PIX — MERCADO PAGO
+
+Implementar pagamento de R$ 1,00 para liberar o acesso Premium.
+
+Utilizar a API oficial de pagamentos do Mercado Pago.
+
+Fluxo obrigatório:
+
+1. Usuário acessa a área Premium.
+2. Clica em ASSINAR POR R$ 1,00.
+3. Backend cria uma cobrança Pix individual.
+4. O sistema recebe o QR Code.
+5. Exibe o QR Code na tela.
+6. Exibe o código Pix Copia e Cola.
+7. Exibe temporizador de expiração de 35 minutos.
+8. O usuário realiza o pagamento.
+9. Mercado Pago envia notificação ao Webhook.
+10. Backend consulta a cobrança diretamente na API oficial.
+11. Verifica se o pagamento está aprovado.
+12. Confere valor, moeda, identificador e usuário associado.
+13. Registra o pagamento no banco de dados.
+14. Libera automaticamente o acesso Premium.
+
+IMPORTANTE:
+
+Não liberar Premium quando:
+
+- O usuário apenas abrir o checkout.
+- O usuário escanear o QR Code.
+- O navegador retornar para o site.
+- O pagamento estiver pendente.
+- O pagamento estiver recusado.
+- O Webhook não tiver sido validado.
+
+Somente liberar após confirmação de pagamento aprovado pelo Mercado Pago.
+
+Implementar:
+
+- Idempotência.
+- Verificação de assinatura/autenticidade conforme documentação oficial.
+- Proteção contra notificações falsas.
+- Registro de eventos.
+- Tratamento de pagamentos duplicados.
+- Tratamento de pagamentos expirados.
+- Reconciliação de pagamentos.
+
+Criar os seguintes endpoints:
+
+POST /api/payments/create
+POST /api/webhooks/mercadopago
+GET /api/payments/status/[id]
+
+Utilizar variáveis de ambiente:
+
+MP_ACCESS_TOKEN=
+MP_PUBLIC_KEY=
+MP_WEBHOOK_SECRET=
+NEXT_PUBLIC_APP_URL=
+
+Não colocar credenciais secretas no frontend.
+
+Utilizar a documentação oficial:
+https://www.mercadopago.com.br/developers/pt/docs/checkout-api/landing
+
+5. ÁREA PREMIUM
+
+Criar uma área exclusiva para usuários que pagaram R$ 1,00.
+
+Exibir:
+
+- Status Premium.
+- Data da liberação.
+- Histórico de pagamentos.
+- Jogos disponíveis.
+- Estatísticas completas.
+- Conteúdo exclusivo.
+
+Bloquear as páginas Premium para usuários não autorizados.
+
+Validar o acesso no servidor, nunca somente no frontend.
+
+6. PROGRAMA INDIQUE E GANHE
+
+Criar sistema de indicação individual.
+
+Cada usuário terá:
+
+- Código exclusivo.
+- Link exclusivo.
+- Botão COPIAR LINK.
+- Quantidade de indicados.
+- Saldo acumulado.
+- Histórico de recompensas.
+
+Exemplo:
+
+https://futebol2027.com.br/cadastro?ref=CODIGO123
+
+Regras:
+
+- Registrar quem indicou cada novo usuário.
+- Impedir autorreferência.
+- Impedir indicações duplicadas.
+- Não recompensar cadastros falsos.
+- Recompensar somente após cumprimento de critérios antifraude e confirmação de pagamento elegível.
+- Registrar cada recompensa uma única vez.
+
+Valor inicial de recompensa configurável: R$ 0,50.
+
+Não permitir que usuários alterem seus próprios saldos.
+
+7. SISTEMA DE SAQUE PIX
+
+Criar página chamada MEUS SAQUES.
+
+Exibir:
+
+- Saldo disponível.
+- Total recebido em indicações.
+- Total sacado.
+- Saques pendentes.
+- Histórico de solicitações.
+
+Permitir escolher:
+
+- CPF.
+- E-mail.
+- Telefone.
+- Chave aleatória.
+
+Validar o formato da chave Pix.
+
+Criar formulário de solicitação de saque com:
+
+- Valor.
+- Tipo de chave.
+- Chave Pix.
+- Confirmação dos dados.
+
+Fluxo:
+
+1. Usuário solicita saque.
+2. Sistema verifica saldo.
+3. Sistema registra a solicitação.
+4. Sistema reserva o valor para evitar saques duplicados.
+5. Administrador recebe a solicitação.
+6. Administrador aprova ou rejeita.
+7. Se aprovado, o pagamento é realizado por integração autorizada de transferência Pix ou por operador administrativo.
+8. Registrar comprovante e identificador da transação.
+9. Atualizar o saldo.
+
+Criar status:
+
+- Pendente.
+- Em análise.
+- Aprovado.
+- Pago.
+- Rejeitado.
+
+Nunca simular uma transferência como concluída.
+
+Implementar histórico de auditoria e prevenção contra fraude.
+
+8. ÁREA DE JOGOS
+
+Criar uma página chamada JOGOS.
+
+Mostrar partidas de futebol com:
+
+- Nome dos times.
+- Escudos licenciados ou imagens autorizadas.
+- Campeonato.
+- Data.
+- Horário.
+- Status da partida.
+- Estatísticas pré-jogo.
+
+Ao clicar em uma partida, abrir uma página detalhada contendo:
+
+- Últimos jogos.
+- Desempenho recente.
+- Gols marcados.
+- Gols sofridos.
+- Aproveitamento.
+- Histórico de confrontos.
+- Estatísticas dos times.
+- Probabilidades estimadas.
+
+Integrar com uma API esportiva licenciada.
+
+Não inventar partidas, resultados ou estatísticas.
+
+Identificar claramente as probabilidades como estimativas estatísticas, sem garantia de resultado.
+
+9. PAINEL ADMINISTRATIVO
+
+Criar painel protegido para administradores.
+
+Funcionalidades:
+
+- Visualizar usuários.
+- Pesquisar usuários.
+- Consultar pagamentos.
+- Consultar status Premium.
+- Consultar indicações.
+- Visualizar recompensas.
+- Consultar pedidos de saque.
+- Aprovar saques.
+- Rejeitar saques.
+- Registrar pagamentos realizados.
+- Consultar logs.
+- Visualizar relatórios financeiros.
+
+Criar controle de permissões por função.
+
+Somente administradores autorizados poderão acessar esse painel.
+
+Não permitir que usuários comuns alterem permissões ou dados financeiros.
+
+10. BANCO DE DADOS SUPABASE
+
+Criar migrations SQL completas para:
+
+profiles
+payments
+subscriptions
+referrals
+referral_rewards
+wallets
+wallet_transactions
+withdrawals
+football_matches
+match_statistics
+webhook_events
+admin_audit_logs
+
+Criar:
+
+- Chaves estrangeiras.
+- Índices.
+- Restrições.
+- Políticas RLS.
+- Controle de integridade.
+- Histórico financeiro imutável.
+- Proteção dos dados pessoais.
+
+Toda movimentação financeira deve possuir registro auditável.
+
+11. SEGURANÇA
+
+Implementar:
+
+- Validação no backend.
+- Proteção contra SQL Injection.
+- Proteção contra XSS.
+- Rate limiting.
+- Validação de entrada.
+- Controle de sessões.
+- RLS.
+- Proteção dos endpoints.
+- Verificação de permissões.
+- Logs de auditoria.
+- Proteção contra fraude nas indicações.
+- Proteção contra manipulação de saldo.
+
+Não expor chaves secretas.
+
+Não confiar em valores enviados pelo navegador.
+
+12. PÁGINAS DO SITE
+
+Criar:
+
+/
+Página inicial.
+
+/login
+Login.
+
+/cadastro
+Cadastro.
+
+/premium
+Pagamento de R$ 1,00.
+
+/dashboard
+Painel do usuário.
+
+/jogos
+Lista de partidas.
+
+/jogos/[id]
+Detalhes e estatísticas.
+
+/indicacoes
+Programa Indique e Ganhe.
+
+/carteira
+Saldo e movimentações.
+
+/saques
+Solicitação de saques.
+
+/historico
+Histórico de pagamentos.
+
+/admin
+Painel administrativo.
+
+13. EXPERIÊNCIA DO USUÁRIO
+
+Criar notificações visuais para:
+
+- Pagamento aprovado.
+- Pagamento pendente.
+- Pagamento expirado.
+- Acesso Premium liberado.
+- Saque solicitado.
+- Saque aprovado.
+- Saque rejeitado.
+- Erros de autenticação.
+
+Criar telas de carregamento, estados vazios e mensagens de erro.
+
+14. ENTREGA DO PROJETO
+
+Entregar todos os arquivos necessários.
+
+Estrutura organizada:
+
+app/
+components/
+lib/
+hooks/
+types/
+supabase/
+public/
+
+Incluir:
+
+- package.json.
+- next.config.ts.
+- tsconfig.json.
+- tailwind.config.ts, se aplicável à versão utilizada.
+- .env.example.
+- SQL migrations.
+- APIs.
+- Webhooks.
+- Componentes.
+- Páginas.
+- Middleware ou controles de autenticação adequados ao App Router.
+- README.md.
+
+O README deverá explicar passo a passo:
+
+1. Como instalar.
+2. Como configurar Supabase.
+3. Como configurar Mercado Pago.
+4. Como configurar Webhook.
+5. Como executar localmente.
+6. Como testar pagamentos.
+7. Como publicar na Vercel.
+8. Como configurar a API esportiva.
+9. Como configurar as transferências Pix de saída.
+
+15. REGRAS FINAIS
+
+Não entregar apenas um protótipo visual.
+
+Não criar botões sem funcionalidade.
+
+Não simular pagamentos.
+
+Não inventar resultados esportivos.
+
+Não liberar Premium sem pagamento aprovado.
+
+Não permitir saques sem validação de saldo.
+
+Não utilizar dados falsos em produção.
+
+Criar testes automatizados para autenticação, pagamento, Webhook, indicações e saques.
+
+Entregar uma aplicação funcional, organizada, segura, responsiva e preparada para produção.
+
+OBJETIVO FINAL:
+
+Construir uma plataforma chamada FUTEBOL 2027, com pagamento Pix automático de R$ 1,00, liberação Premium por Webhook, programa de indicações, carteira, saques auditáveis, jogos, estatísticas esportivas e painel administrativo completo.<!DOCTYPE html>
